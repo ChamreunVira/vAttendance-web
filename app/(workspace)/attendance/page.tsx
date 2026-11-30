@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { CalendarDays, Check, ClipboardCheck, Clock3, Eye, Search, X } from 'lucide-react';
+import { CalendarDays, Check, CircleExclamationPoint, ClipboardCheck, Clock3, Eye, Search, X } from 'lucide-react';
 import { DatePicker } from '@/components/DatePicker';
 import { Button } from '@/components/Button';
 import { DataTable } from '@/components/DataTable';
@@ -108,7 +108,13 @@ export default function AttendancePage() {
           tone="amber"
           icon={<Clock3 size={21} />}
         />
-        <StatCard label="Absent" value={String(counts[2])} trend="Needs follow-up" tone="red" icon={<X size={21} />} />
+        <StatCard
+          label="Absent"
+          value={String(counts[2])}
+          trend="Needs follow-up"
+          tone="red"
+          icon={<CircleExclamationPoint size={21} />}
+        />
         <StatCard
           label="On Leave"
           value={String(counts[3])}
