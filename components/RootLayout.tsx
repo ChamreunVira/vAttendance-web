@@ -111,7 +111,7 @@ export function RootLayout({ children }: { children: ReactNode }) {
                 className="relative grid h-10 w-10 place-items-center rounded-lg text-slate-600 hover:bg-slate-100"
               >
                 <Bell size={21} strokeWidth={STROKE} />
-                <span className="absolute right-1 top-1 grid h-[17px] min-w-[17px] place-items-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">
+                <span className="absolute right-1 top-1 grid h-4.25 min-w-4.25 place-items-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">
                   3
                 </span>
               </button>

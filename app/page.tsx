@@ -119,11 +119,11 @@ export default function HomePage() {
 
         {/* Quick Check-In */}
         <Panel
-          className="h-fit min-w-0 self-start"
+          className="h-full min-w-0 self-start"
           title="Quick Check-In"
           icon={<ScanSquare size={21} strokeWidth={STROKE} />}
         >
-          <div className="flex min-h-69 flex-col items-center justify-center px-5 py-5 text-center">
+          <div className="flex min-h-69 flex-col items-center justify-between px-5 py-5 text-center">
             <div className="relative grid h-31.5 w-31.5 place-items-center rounded-2xl border border-blue-100 bg-slate-50 text-slate-900">
               <span className="absolute left-0 top-0 h-5 w-5 rounded-tl-lg border-l-[3px] border-t-[3px] border-blue-600" />
               <span className="absolute right-0 top-0 h-5 w-5 rounded-tr-lg border-r-[3px] border-t-[3px] border-blue-600" />
