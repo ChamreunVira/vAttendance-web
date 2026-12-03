@@ -30,16 +30,25 @@ export function StatCard({
   const gradientId = `fill-${tone}-${label.replace(/\W/g, '')}`;
 
   return (
-    <div className="relative min-h-[105px] overflow-hidden rounded-2xl border border-slate-200 bg-white px-4 py-4 shadow-[0_1px_2px_rgba(15,23,42,.025)]">
+    <div className="relative min-h-26.25 overflow-hidden rounded-md border border-slate-200 bg-white px-4 py-4 shadow-[0_1px_2px_rgba(15,23,42,.025)]">
       <div className="relative z-10 flex items-start gap-3">
         <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full ${tones.bubble}`}>{icon}</span>
         <div>
           <div className="tabular-nums text-[25px] font-bold leading-7 tracking-tight text-slate-900">{value}</div>
-          <div className="mt-1 text-[12px] font-medium text-slate-500">{label}</div>
-          <div className={`mt-1 text-[11px] font-semibold ${trend.startsWith('↓') ? 'text-rose-600' : 'text-emerald-600'}`}>{trend}</div>
+          <div className="mt-1 text-[12px] font-medium text-slate-600">{label}</div>
+          <div
+            className={`mt-1 text-[12px] font-semibold ${trend.startsWith('↓') ? 'text-rose-600' : 'text-emerald-600'}`}
+          >
+            {trend}
+          </div>
         </div>
       </div>
-      <svg className="absolute bottom-2 right-2 h-[51px] w-[92px] opacity-80" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+      <svg
+        className="absolute bottom-2 right-2 h-18 w-24"
+        viewBox="0 0 100 30"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
         <defs>
           <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor={tones.line} stopOpacity=".2" />
@@ -47,7 +56,15 @@ export function StatCard({
           </linearGradient>
         </defs>
         <polygon points={`0,30 ${points} 100,30`} fill={`url(#${gradientId})`} />
-        <polyline points={points} fill="none" stroke={tones.line} strokeWidth="1.7" vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
+        <polyline
+          points={points}
+          fill="none"
+          stroke={tones.line}
+          strokeWidth="1.7"
+          vectorEffect="non-scaling-stroke"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
     </div>
   );

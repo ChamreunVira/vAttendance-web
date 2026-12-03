@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { useState, type ReactNode } from 'react';
 import { Users, Building2, Search, Bell, ChevronDown, Menu, type LucideIcon } from 'lucide-react';
 import { departments, employees } from '@/data/mockData';
@@ -14,33 +13,35 @@ export function RootLayout({ children }: { children: ReactNode }) {
   const [notificationOpen, setNotificationOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const searchResults =
-    query.trim().length > 1
-      ? [
-          ...employees
-            .filter((employee) =>
-              `${employee.fullName} ${employee.employeeCode} ${employee.position}`
-                .toLowerCase()
-                .includes(query.toLowerCase()),
-            )
-            .slice(0, 4)
-            .map((employee) => ({
-              label: employee.fullName,
-              sublabel: `${employee.employeeCode} · ${employee.position}`,
-              href: '/employees',
-              icon: Users as LucideIcon,
-            })),
-          ...departments
-            .filter((department) => department.name.toLowerCase().includes(query.toLowerCase()))
-            .slice(0, 3)
-            .map((department) => ({
-              label: department.name,
-              sublabel: 'Department',
-              href: '/departments',
-              icon: Building2 as LucideIcon,
-            })),
-        ]
-      : [];
+
+  const normalizedQuery = query.trim().toLowerCase();
+
+  const matchedEmployees = employees
+    .filter((employee) => {
+      const searchableText = [employee.fullName, employee.employeeCode, employee.position].join(' ').toLowerCase();
+
+      return searchableText.includes(normalizedQuery);
+    })
+    .slice(0, 4)
+    .map((employee) => ({
+      label: employee.fullName,
+      sublabel: `${employee.employeeCode} · ${employee.position}`,
+      href: '/employees',
+      icon: Users as LucideIcon,
+    }));
+
+  const matchedDepartments = departments
+    .filter((department) => department.name.toLowerCase().includes(normalizedQuery))
+    .slice(0, 3)
+    .map((department) => ({
+      label: department.name,
+      sublabel: 'Department',
+      href: '/departments',
+      icon: Building2 as LucideIcon,
+    }));
+
+  const searchResults = normalizedQuery.length > 1 ? [...matchedEmployees, ...matchedDepartments] : [];
+
   const closeMobile = () => setMobileOpen(false);
 
   return (
@@ -141,7 +142,7 @@ export function RootLayout({ children }: { children: ReactNode }) {
                 }}
                 className="flex items-center gap-2.5 rounded-lg px-1.5 py-1 text-left hover:bg-slate-50"
               >
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-slate-200 to-slate-300 text-sm font-bold text-slate-700 ring-2 ring-white">
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-linear-to-br from-slate-200 to-slate-300 text-sm font-bold text-slate-700 ring-2 ring-white">
                   CV
                 </span>
                 <span className="hidden sm:block">

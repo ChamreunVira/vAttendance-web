@@ -57,7 +57,7 @@ export default function HomePage() {
   return (
     <RootLayout>
       <PageHeader title="Welcome back, Chamreun Vira!" description="Here's what's happening with your team today.">
-        <DatePicker label="Dashboard date" defaultValue="2025-12-01" className="w-[165px]" />
+        <DatePicker label="Dashboard date" defaultValue="2025-12-01" className="w-41.5" />
       </PageHeader>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
