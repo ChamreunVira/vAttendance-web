@@ -123,7 +123,7 @@ export default function AttendancePage() {
           icon={<CalendarDays size={21} />}
         />
       </div>
-      <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+      <section className="overflow-hidden rounded-md border border-slate-200 bg-white">
         <div className="flex min-h-14 items-center justify-between border-b border-slate-100 px-5">
           <h2 className="flex items-center gap-2 font-semibold">
             <ClipboardCheck size={18} className="text-blue-600" />

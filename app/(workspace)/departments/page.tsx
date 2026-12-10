@@ -124,7 +124,7 @@ export default function DepartmentsPage() {
         />
         <StatCard label="Avg. Team Size" value="8" trend="People per team" tone="amber" icon={<Users size={21} />} />
       </div>
-      <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+      <section className="overflow-hidden rounded-md border border-slate-200 bg-white">
         <div className="flex min-h-14 items-center justify-between border-b border-slate-100 px-5">
           <h2 className="font-semibold">Department Directory</h2>
           <span className="text-xs text-slate-500">{filtered.length} departments</span>
